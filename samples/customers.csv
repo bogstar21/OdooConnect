@@ -1,0 +1,4 @@
+CustomerID,Company,Email,Phone,Country,ParentCompany
+C001,Acme Iberia SL,info@acme.example,+34 961 000 001,Spain,
+C002,Laura Pérez,laura@acme.example,+34 961 000 002,Spain,C001
+C003,Nordic Supplies AB,hello@nordic.example,+46 8 000 003,Sweden,
