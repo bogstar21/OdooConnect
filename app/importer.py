@@ -60,7 +60,7 @@ def missing_required(client, model: str, meta: dict) -> list:
     req = [n for n, m in meta.items() if m["required"]]
     if not req:
         return []
-    defaults = client.call(model, "default_get", fields_list=req)
+    defaults = client.call(model, "default_get", fields=req)
     return [n for n in req if n not in defaults]
 
 
