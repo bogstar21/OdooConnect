@@ -11,20 +11,34 @@ function viewConnect() {
         <label for="key">API key</label>
         <input id="key" type="password" placeholder="Paste API key" value="${esc(S.conn.api_key)}" autocomplete="off">
       </div>
-      <div class="row-actions" style="border-top: 0; padding-top: 0; margin-top: 22px;">
-        <button id="test" class="primary">Test connection</button>
-        <button id="next" ${S.connected ? "" : "disabled"}>Continue →</button>
+      <div class="hero-actions">
+        <button id="test" type="button" class="primary">Test connection</button>
+        <button id="next" type="button" ${S.connected ? "" : "disabled"}>Continue →</button>
       </div>
     </div>
     <div id="msg">${S.connected ? '<div class="msg ok">Connected to Odoo.</div>' : ""}</div>`;
-  const sync = () => { S.conn = { url: $("#url").value.trim(), db: $("#db").value.trim(), api_key: $("#key").value.trim() }; S.connected = false; $("#next").disabled = true; };
+
+  const sync = () => {
+    S.conn = { url: $("#url").value.trim(), db: $("#db").value.trim(), api_key: $("#key").value.trim() };
+    S.connected = false;
+    $("#next").disabled = true;
+    msg("", "");
+  };
   ["#url", "#db", "#key"].forEach((s) => $(s).addEventListener("input", sync));
+
   $("#test").onclick = async () => {
     S.conn = { url: $("#url").value.trim(), db: $("#db").value.trim(), api_key: $("#key").value.trim() };
     if (!S.conn.url || !S.conn.db || !S.conn.api_key) return msg("err", "Fill in the URL, database and API key.");
-    $("#test").disabled = true; msg("", "");
-    try { await api("/api/connect", S.conn); S.connected = true; $("#next").disabled = false; msg("ok", "Connected to Odoo."); }
-    catch (e) { msg("err", e.message); }
+    $("#test").disabled = true;
+    msg("", "");
+    try {
+      await api("/api/connect", S.conn);
+      S.connected = true;
+      $("#next").disabled = false;
+      msg("ok", "Connected to Odoo.");
+    } catch (e) {
+      msg("err", e.message);
+    }
     $("#test").disabled = false;
   };
   $("#next").onclick = () => go(1);
