@@ -3,20 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Odoo import assistant</title>
+  <title>Odoo Import — Data Bridge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <div class="shell">
-    <aside class="rail">
-      <div class="brand">Odoo import</div>
-      <div class="brand-sub">for Odoo 19</div>
-      <ol id="steps" class="steps"></ol>
-      <button id="reset" class="link">Start over</button>
-    </aside>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-group">
+          <span class="brand">Odoo Import</span>
+          <span class="brand-tag">Odoo 19 · JSON-2</span>
+        </div>
+        <ol id="steps" class="steps"></ol>
+        <button id="reset" class="link">Reset</button>
+      </div>
+    </header>
+
     <main id="view" class="main"></main>
   </div>
   <script src="/app.js"></script>
