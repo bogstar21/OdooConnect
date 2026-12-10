@@ -7,10 +7,8 @@
   --line: #e2e2df;
   --border: #111111;
   --accent: #fde000;
-  --accent-hover: #f2d500;
   --ok: #156d3f;
   --ok-bg: #eaf7ef;
-  --warn: #6b5300;
   --warn-bg: #fff9db;
   --err: #b42318;
   --err-bg: #fef3f2;
@@ -52,7 +50,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
@@ -71,7 +69,7 @@ body {
 
 .brand-tag {
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   padding: 3px 10px;
   border: 1.5px solid var(--border);
   border-radius: var(--radius-pill);
@@ -145,13 +143,13 @@ body {
   width: 100%;
   max-width: 960px;
   margin: 0 auto;
-  padding: 48px 24px 96px;
+  padding: 44px 24px 96px;
 }
 
 h2 {
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 34px;
-  font-weight: 600;
+  font-size: 32px;
+  font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.15;
   margin: 0 0 10px;
@@ -162,33 +160,27 @@ h3 {
   font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.02em;
-  margin: 36px 0 12px;
+  margin: 32px 0 12px;
 }
 
 .lead {
   color: var(--muted);
   font-size: 15px;
   margin: 0 0 28px;
-  max-width: 58ch;
+  max-width: 60ch;
 }
 
-/* ---------- Editorial Focal Box (Connect & Dropzone) ---------- */
+/* ---------- Editorial Focal Box ---------- */
 .hero-box {
   background: var(--accent);
   border: 1.5px solid var(--border);
   border-radius: var(--radius-card);
   padding: 28px 32px;
-  margin-bottom: 24px;
-}
-
-.hero-box .lead {
-  color: var(--ink);
-  opacity: 0.85;
   margin-bottom: 20px;
 }
 
 .form {
-  max-width: 480px;
+  max-width: 500px;
 }
 
 label {
@@ -202,23 +194,21 @@ label:first-child {
   margin-top: 0;
 }
 
-/* ---------- Tactile Pill Inputs & Buttons ---------- */
 input[type="text"],
 input[type="password"],
 input[type="url"] {
   width: 100%;
-  padding: 12px 18px;
+  padding: 11px 18px;
   border: 1.5px solid var(--border);
   border-radius: var(--radius-pill);
   background: #ffffff;
   color: var(--ink);
   font: inherit;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
 select {
   width: 100%;
-  padding: 10px 14px;
+  padding: 9px 14px;
   border: 1.5px solid var(--border);
   border-radius: 10px;
   background: #ffffff;
@@ -250,18 +240,25 @@ button:focus-visible,
   border-top: 1px solid var(--line);
 }
 
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
 button {
   font: inherit;
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.01em;
   cursor: pointer;
   border-radius: var(--radius-pill);
   padding: 11px 22px;
   border: 1.5px solid var(--border);
   background: #ffffff;
   color: var(--ink);
-  transition: background 0.12s ease, color 0.12s ease, transform 0.08s ease;
+  transition: background 0.12s ease, transform 0.08s ease;
 }
 
 button:hover:not(:disabled) {
@@ -287,7 +284,7 @@ button.primary:hover:not(:disabled) {
 }
 
 button:disabled {
-  opacity: 0.38;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
@@ -304,7 +301,7 @@ button.link {
 
 /* ---------- Status Banners ---------- */
 .msg {
-  margin-top: 18px;
+  margin-top: 16px;
   padding: 12px 16px;
   border-radius: 12px;
   border: 1.5px solid var(--border);
@@ -334,7 +331,7 @@ button.link {
 .drop {
   border: 1.5px dashed var(--border);
   border-radius: var(--radius-card);
-  padding: 48px 24px;
+  padding: 44px 24px;
   text-align: center;
   background: var(--surface-subtle);
   cursor: pointer;
@@ -356,7 +353,7 @@ button.link {
   margin-bottom: 4px;
 }
 
-/* ---------- Clean Editorial Tables (Hairline Dividers) ---------- */
+/* ---------- Tables ---------- */
 .scroll {
   overflow-x: auto;
   border-top: 1.5px solid var(--border);
@@ -372,7 +369,7 @@ table {
 th,
 td {
   text-align: left;
-  padding: 13px 12px;
+  padding: 12px 12px;
   border-bottom: 1px solid var(--line);
   vertical-align: middle;
 }
@@ -392,6 +389,7 @@ tr:last-child td {
 
 td select {
   min-width: 170px;
+  margin-bottom: 4px;
 }
 
 .samples {
@@ -407,7 +405,7 @@ td select {
   font-size: 14px;
 }
 
-/* ---------- File Tabs ---------- */
+/* ---------- Tabs ---------- */
 .tabs {
   display: flex;
   gap: 8px;
@@ -501,29 +499,10 @@ td select {
   font-weight: 600;
 }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 680px) {
-  .topbar-inner {
-    padding: 14px 16px;
-  }
-  .main {
-    padding: 32px 16px 64px;
-  }
-  h2 {
-    font-size: 26px;
-  }
-  .hero-box {
-    padding: 22px 20px;
-  }
-  .fixed-row {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bar > i,
-  button,
-  input {
-    transition: none;
-  }
+  .topbar-inner { padding: 14px 16px; }
+  .main { padding: 28px 16px 64px; }
+  h2 { font-size: 26px; }
+  .hero-box { padding: 20px; }
+  .fixed-row { grid-template-columns: 1fr; }
 }
