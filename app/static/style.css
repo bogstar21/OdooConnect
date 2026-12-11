@@ -1,17 +1,19 @@
 :root {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-subtle: #f7f7f5;
-  --ink: #111111;
-  --muted: #666666;
-  --line: #e2e2df;
-  --border: #111111;
-  --accent: #fde000;
-  --ok: #156d3f;
-  --ok-bg: #eaf7ef;
-  --warn-bg: #fff9db;
+  --bg: #f3f1ec;
+  --surface: #faf9f6;
+  --surface-subtle: #ebe8e1;
+  --ink: #1c191b;
+  --muted: #686266;
+  --line: #dcd7d9;
+  --border: #1c191b;
+  --accent: #e8dfe5;
+  --odoo-btn: #8a6b82;
+  --odoo-btn-hover: #76586e;
+  --ok: #1b6b43;
+  --ok-bg: #e7f3ec;
+  --warn-bg: #f5efe0;
   --err: #b42318;
-  --err-bg: #fef3f2;
+  --err-bg: #fbeeed;
   --radius-card: 18px;
   --radius-pill: 999px;
 }
@@ -37,7 +39,7 @@ body {
 
 .topbar {
   border-bottom: 1.5px solid var(--border);
-  background: var(--bg);
+  background: var(--surface);
   position: sticky;
   top: 0;
   z-index: 20;
@@ -201,7 +203,7 @@ input[type="url"] {
   padding: 11px 18px;
   border: 1.5px solid var(--border);
   border-radius: var(--radius-pill);
-  background: #ffffff;
+  background: var(--surface);
   color: var(--ink);
   font: inherit;
 }
@@ -211,7 +213,7 @@ select {
   padding: 9px 14px;
   border: 1.5px solid var(--border);
   border-radius: 10px;
-  background: #ffffff;
+  background: var(--surface);
   color: var(--ink);
   font: inherit;
   cursor: pointer;
@@ -256,7 +258,7 @@ button {
   border-radius: var(--radius-pill);
   padding: 11px 22px;
   border: 1.5px solid var(--border);
-  background: #ffffff;
+  background: var(--surface);
   color: var(--ink);
   transition: background 0.12s ease, transform 0.08s ease;
 }
@@ -270,8 +272,8 @@ button:active:not(:disabled) {
 }
 
 button.primary {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--odoo-btn);
+  border-color: var(--border);
   color: #ffffff;
   text-transform: uppercase;
   font-size: 12px;
@@ -280,7 +282,7 @@ button.primary {
 }
 
 button.primary:hover:not(:disabled) {
-  background: #2b2b2b;
+  background: var(--odoo-btn-hover);
 }
 
 button:disabled {
@@ -380,7 +382,7 @@ th {
   letter-spacing: 0.04em;
   color: var(--muted);
   font-weight: 600;
-  background: var(--bg);
+  background: var(--surface-subtle);
 }
 
 tr:last-child td {
@@ -416,7 +418,7 @@ td select {
 .tab {
   border: 1.5px solid var(--line);
   border-radius: var(--radius-pill);
-  background: #ffffff;
+  background: var(--surface);
   padding: 7px 16px;
   color: var(--muted);
   font-size: 13px;
@@ -486,7 +488,7 @@ td select {
 .bar > i {
   display: block;
   height: 100%;
-  background: var(--accent);
+  background: var(--odoo-btn);
   transition: width 0.25s ease;
 }
 
